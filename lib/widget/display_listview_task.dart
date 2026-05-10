@@ -173,8 +173,8 @@ class ListViewTask extends StatelessWidget {
               ),
               child: Text(
                 isCompleteTasks
-                    ? "المهام المكتملة".tr
-                    : "لا توجد مهام معلقة".tr,
+                    ? "No completed tasks yet".tr
+                    : "No pending tasks".tr,
                 style: TextStyle(
                   color: ThemeColors.getTextSecondaryColor(context),
                   fontSize: 16,
@@ -185,8 +185,8 @@ class ListViewTask extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               isCompleteTasks
-                  ? "ممتاز! جميع المهام مكتملة".tr
-                  : "ابدأ بإضافة مهام جديدة".tr,
+                  ? "Completed tasks appear here when you finish them".tr
+                  : "Start by adding a new task".tr,
               style: TextStyle(
                 color: ThemeColors.getTextTertiaryColor(context),
                 fontSize: 14,

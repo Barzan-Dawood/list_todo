@@ -5,10 +5,10 @@ enum TaskCategory {
   personal(Icons.person, Color(0xFFEC4899), 'شخصية', 'Personal'),
   shopping(Icons.shopping_bag, Color(0xFF10B981), 'التسوق', 'Shopping'),
   health(Icons.favorite, Color(0xFFEF4444), 'الصحة', 'Health'),
-  education(Icons.school, Color(0xFF8B5CF6), 'التعليم', 'Education'),
+  education(Icons.school, Color(0xFF0EA5E9), 'التعليم', 'Education'),
   home(Icons.home, Color(0xFFF59E0B), 'المنزل', 'Home'),
   travel(Icons.flight, Color(0xFF0891B2), 'السفر', 'Travel'),
-  social(Icons.people, Color(0xFF7C3AED), 'اجتماعي', 'Social'),
+  social(Icons.people, Color(0xFFF43F5E), 'اجتماعي', 'Social'),
   finance(Icons.account_balance_wallet, Color(0xFF059669), 'مالي', 'Finance'),
   entertainment(Icons.movie, Color(0xFFDC2626), 'ترفيه', 'Entertainment');
 

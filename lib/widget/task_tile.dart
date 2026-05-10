@@ -162,25 +162,8 @@ class TaskTile extends StatelessWidget {
     }
   }
 
-  // تحليل النص إلى TimeOfDay
+  // تحليل النص إلى TimeOfDay (يدعم جملة AM/PM بلغات مختلفة والنص المخزَّن)
   TimeOfDay _parseTimeString(String timeString) {
-    try {
-      // محاولة تحليل الوقت باستخدام التنسيق الحالي
-      final time = Helpers.getTimeFormat().parse(timeString);
-      return TimeOfDay(hour: time.hour, minute: time.minute);
-    } catch (e) {
-      // إذا فشل، محاولة تحليل بتنسيق 24 ساعة
-      try {
-        final parts = timeString.split(':');
-        if (parts.length == 2) {
-          final hour = int.parse(parts[0]);
-          final minute = int.parse(parts[1]);
-          return TimeOfDay(hour: hour, minute: minute);
-        }
-      } catch (e2) {
-        // إذا فشل كل شيء، إرجاع الوقت الحالي
-      }
-      return TimeOfDay.now();
-    }
+    return Helpers.tryParseTaskTime(timeString) ?? TimeOfDay.now();
   }
 }

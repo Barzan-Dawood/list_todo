@@ -13,6 +13,9 @@ class ReminderController extends GetxController {
   final RxBool hasReminder = false.obs;
   final Rx<ReminderType> selectedReminderType = ReminderType.none.obs;
 
+  /// آخر نوع تذكير اختاره المستخدم (يُستعاد عند إعادة تشغيل المفتاح بعد الإيقاف).
+  ReminderType _lastChosenReminderType = ReminderType.onTime;
+
   @override
   void onInit() {
     super.onInit();
@@ -31,9 +34,17 @@ class ReminderController extends GetxController {
 
   // تحديث حالة التذكير
   void updateReminderStatus(bool status) {
-    hasReminder.value = status;
     if (!status) {
+      if (selectedReminderType.value != ReminderType.none) {
+        _lastChosenReminderType = selectedReminderType.value;
+      }
+      hasReminder.value = false;
       selectedReminderType.value = ReminderType.none;
+      return;
+    }
+    hasReminder.value = true;
+    if (selectedReminderType.value == ReminderType.none) {
+      selectedReminderType.value = _lastChosenReminderType;
     }
   }
 
@@ -41,6 +52,7 @@ class ReminderController extends GetxController {
   void updateReminderType(ReminderType type) {
     selectedReminderType.value = type;
     if (type != ReminderType.none) {
+      _lastChosenReminderType = type;
       hasReminder.value = true;
     }
   }
@@ -75,26 +87,22 @@ class ReminderController extends GetxController {
     }
   }
 
-  // عرض إشعار اختبار
-  Future<void> showTestNotification() async {
-    try {
-      await _notificationService.showTestNotification();
-      debugPrint('Test notification shown successfully');
-    } catch (e) {
-      debugPrint('Error showing test notification: $e');
-    }
-  }
-
   // إعادة تعيين الإعدادات
   void resetSettings() {
     hasReminder.value = false;
     selectedReminderType.value = ReminderType.none;
+    _lastChosenReminderType = ReminderType.onTime;
   }
 
   // الحصول على قائمة أنواع التذكيرات المتاحة
   List<ReminderType> get availableReminderTypes {
     return ReminderType.values
-        .where((type) => type != ReminderType.custom)
+        .where(
+          (type) =>
+              type != ReminderType.custom &&
+              type != ReminderType.none &&
+              type != ReminderType.oneDay,
+        )
         .toList();
   }
 

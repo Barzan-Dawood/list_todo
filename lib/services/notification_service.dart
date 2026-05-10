@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
@@ -118,8 +119,8 @@ class NotificationService {
       final notificationDetails = NotificationDetails(
         android: AndroidNotificationDetails(
           'task_reminders',
-          'تذكيرات المهام',
-          channelDescription: 'إشعارات تذكير المهام',
+          'notif_channel_tasks'.tr,
+          channelDescription: 'notif_channel_tasks_desc'.tr,
           importance: Importance.high,
           priority: Priority.high,
           color: task.category.color,
@@ -142,7 +143,7 @@ class NotificationService {
 
       await _notifications.zonedSchedule(
         _getNotificationId(task),
-        'تذكير: ${task.title}',
+        'notif_reminder_title'.trParams({'title': task.title}),
         _getNotificationBody(task),
         reminderTime,
         notificationDetails,
@@ -248,7 +249,8 @@ class NotificationService {
 
   // الحصول على نص الإشعار
   String _getNotificationBody(TaskModels task) {
-    return 'موعد المهمة: ${task.time}\nالتاريخ: ${task.date}';
+    return 'notif_body_time_date'
+        .trParams({'time': task.time, 'date': task.date});
   }
 
   // إلغاء تذكيرات المهمة
@@ -268,43 +270,6 @@ class NotificationService {
       debugPrint('All reminders cancelled successfully');
     } catch (e) {
       debugPrint('Error cancelling all reminders: $e');
-    }
-  }
-
-  // عرض إشعار فوري (للاختبار)
-  Future<void> showTestNotification() async {
-    try {
-      const AndroidNotificationDetails androidDetails =
-          AndroidNotificationDetails(
-            'test_channel',
-            'Test Notifications',
-            channelDescription: 'Test notification channel',
-            importance: Importance.high,
-            priority: Priority.high,
-            enableVibration: true,
-            playSound: true,
-          );
-
-      const NotificationDetails details = NotificationDetails(
-        android: androidDetails,
-        iOS: DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: true,
-        ),
-      );
-
-      await _notifications.show(
-        999,
-        'Test Notification',
-        'This is a test notification from Todo App',
-        details,
-      );
-
-      debugPrint('Test notification shown successfully');
-    } catch (e) {
-      debugPrint('Error showing test notification: $e');
-      rethrow;
     }
   }
 

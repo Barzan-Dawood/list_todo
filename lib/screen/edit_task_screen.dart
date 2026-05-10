@@ -12,7 +12,8 @@ import 'package:list_todo/widget/my_text_filed.dart';
 import 'package:list_todo/widget/select_category.dart';
 import 'package:list_todo/widget/select_date_time.dart';
 import 'package:list_todo/widget/select_reminder.dart';
-import 'package:list_todo/controllers/reminder_controller.dart';               
+import 'package:list_todo/controllers/reminder_controller.dart';
+import 'package:list_todo/utils/reminder_type.dart';
 
 class EditTaskScreen extends StatefulWidget {
   final TaskModels task; // المهمة المراد تعديلها
@@ -66,6 +67,11 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     // تعيين التذكيرات
     _reminderController.updateReminderStatus(widget.task.hasReminder);
     _reminderController.updateReminderType(widget.task.reminderType);
+    if (widget.task.hasReminder &&
+        (widget.task.reminderType == ReminderType.none ||
+            widget.task.reminderType == ReminderType.oneDay)) {
+      _reminderController.updateReminderType(ReminderType.onTime);
+    }
   }
 
   @override

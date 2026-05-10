@@ -212,16 +212,42 @@ class Helpers {
   }
 
   static DateTime? _tryParseWithLocaleCodes(String input, List<String> codes) {
+    final value = input.trim();
+    final startsWithDigit = RegExp(r'^\d').hasMatch(value);
+    final startsWithMonthName =
+        RegExp(r'^[A-Za-z\u0600-\u06FF]').hasMatch(value);
+
     for (final code in codes) {
+      // Try locale default format first (works for most saved values).
       try {
-        return DateFormat.yMMMd(code).parse(input);
+        return DateFormat.yMMMd(code).parse(value);
       } catch (_) {}
-      try {
-        return DateFormat('d MMM y', code).parse(input);
-      } catch (_) {}
-      try {
-        return DateFormat('d MMMM y', code).parse(input);
-      } catch (_) {}
+
+      if (startsWithDigit) {
+        // Day-first forms: "10 May 2026", "10 مايو 2026".
+        try {
+          return DateFormat('d MMM y', code).parse(value);
+        } catch (_) {}
+        try {
+          return DateFormat('d MMMM y', code).parse(value);
+        } catch (_) {}
+      }
+
+      if (startsWithMonthName) {
+        // Month-first forms: "May 10, 2026", "May 10 2026".
+        try {
+          return DateFormat('MMM d, y', code).parse(value);
+        } catch (_) {}
+        try {
+          return DateFormat('MMMM d, y', code).parse(value);
+        } catch (_) {}
+        try {
+          return DateFormat('MMM d y', code).parse(value);
+        } catch (_) {}
+        try {
+          return DateFormat('MMMM d y', code).parse(value);
+        } catch (_) {}
+      }
     }
     return null;
   }
@@ -263,12 +289,17 @@ class Helpers {
         if (!codes.contains(c)) codes.add(c);
       }
 
-      if (_hasArabicScript.hasMatch(input)) {
+      final hasArabic = _hasArabicScript.hasMatch(input);
+      final current = Get.locale?.languageCode ?? 'en';
+      if (hasArabic) {
+        // Arabic text should prefer Arabic parser first.
         add('ar');
+        add('en');
+      } else {
+        // Latin month/day text should prefer English parser first.
+        add('en');
+        if (current != 'ar') add(current);
       }
-      add(Get.locale?.languageCode ?? 'en');
-      add('ar');
-      add('en');
 
       final parsed = _tryParseWithLocaleCodes(input, codes);
       if (parsed != null) return parsed;
@@ -288,22 +319,45 @@ class Helpers {
     try {
       if (timeTxt.isEmpty) return null;
 
-      final input = normalizeDigitsForParse(timeTxt.trim());
+      var input = normalizeDigitsForParse(timeTxt.trim());
 
       final codes = <String>[];
       void add(String c) {
         if (!codes.contains(c)) codes.add(c);
       }
-      if (_hasArabicScript.hasMatch(input)) add('ar');
-      add(Get.locale?.languageCode ?? 'en');
-      add('ar');
-      add('en');
+      final hasArabic = _hasArabicScript.hasMatch(input);
+      final current = Get.locale?.languageCode ?? 'en';
+      if (hasArabic) {
+        add('ar');
+        add('en');
+      } else {
+        add('en');
+        if (current != 'ar') add(current);
+      }
+
+      // Accept all common whitespace variants before AM/PM.
+      final candidates = <String>[];
+      void addCandidate(String value) {
+        if (!candidates.contains(value)) candidates.add(value);
+      }
+
+      addCandidate(input);
+      addCandidate(input.replaceAll('\u202f', ' '));
+      addCandidate(input.replaceAll('\u00a0', ' '));
+      addCandidate(
+        input.replaceAll('\u202f', ' ').replaceAll('\u00a0', ' '),
+      );
+      addCandidate(input.replaceAll(' ', '\u202f'));
+      addCandidate(input.replaceAll(RegExp(r'\s+'), ' ').trim());
 
       for (final code in codes) {
-        try {
-          final dt = DateFormat.jm(code).parse(input);
-          return TimeOfDay(hour: dt.hour, minute: dt.minute);
-        } catch (_) {}
+        final formatter = DateFormat.jm(code);
+        for (final candidate in candidates) {
+          try {
+            final dt = formatter.parse(candidate);
+            return TimeOfDay(hour: dt.hour, minute: dt.minute);
+          } catch (_) {}
+        }
       }
 
       final numeric = input.replaceAll(RegExp(r'[^\d:]'), '');

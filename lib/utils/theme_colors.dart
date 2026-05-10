@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 class ThemeColors {
-  // Light theme colors - clean and modern
-  static const Color lightBackground = Color(0xFFFAFBFC);
+  // Light theme — تركواز مع تدرج خفيف
+  static const Color lightBackground = Color(0xFFF4FAFA);
   static const Color lightCardBackground = Colors.white;
-  static const Color lightIncompleteTask = Color(0xFFE3F2FD);
-  static const Color lightCompletedTask = Color(0xFFE8F5E8);
-  static const Color lightPrimary = Color(0xFF6366F1);
-  static const Color lightPrimaryGradient = Color(0xFF8B5CF6);
+  static const Color lightIncompleteTask = Color(0xFFCCFBF1);
+  static const Color lightCompletedTask = Color(0xFFD1FAE5);
+  static const Color lightPrimary = Color(0xFF0D9488);
+  static const Color lightPrimaryGradient = Color(0xFF14B8A6);
   static const Color lightTextPrimary = Color(0xFF1F2937);
   static const Color lightTextSecondary = Color(0xFF6B7280);
   static const Color lightTextTertiary = Color(0xFF9CA3AF);
@@ -18,13 +18,13 @@ class ThemeColors {
   static const Color lightSuccess = Color(0xFF059669);
   static const Color lightInfo = Color(0xFF3B82F6);
 
-  // Dark theme colors - elegant and easy on eyes
-  static const Color darkBackground = Color(0xFF111827);
-  static const Color darkCardBackground = Color(0xFF1F2937);
-  static const Color darkIncompleteTask = Color(0xFF1E3A8A);
+  // Dark theme — أسطح عميقة وتركواز نابض
+  static const Color darkBackground = Color(0xFF0C1616);
+  static const Color darkCardBackground = Color(0xFF152A2A);
+  static const Color darkIncompleteTask = Color(0xFF134E4A);
   static const Color darkCompletedTask = Color(0xFF065F46);
-  static const Color darkPrimary = Color(0xFF8B5CF6);
-  static const Color darkPrimaryGradient = Color(0xFFA855F7);
+  static const Color darkPrimary = Color(0xFF14B8A6);
+  static const Color darkPrimaryGradient = Color(0xFF2DD4BF);
   static const Color darkTextPrimary = Color(0xFFF9FAFB);
   static const Color darkTextSecondary = Color(0xFFD1D5DB);
   static const Color darkTextTertiary = Color(0xFF9CA3AF);

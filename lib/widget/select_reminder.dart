@@ -11,6 +11,7 @@ class SelectReminder extends GetView<ReminderController> {
   @override
   Widget build(BuildContext context) {
     final isArabic = Get.locale?.languageCode == 'ar';
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,7 +28,7 @@ class SelectReminder extends GetView<ReminderController> {
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
-                  color: Colors.grey[800],
+                  color: ThemeColors.getTextPrimaryColor(context),
                 ),
               ),
             ],
@@ -40,12 +41,15 @@ class SelectReminder extends GetView<ReminderController> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: ThemeColors.getCardBackgroundColor(context),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.grey[300]!, width: 0.5),
+              border: Border.all(
+                color: ThemeColors.getDividerColor(context),
+                width: 0.7,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.05),
+                  color: ThemeColors.getShadowColor(context),
                   blurRadius: 2,
                   offset: const Offset(0, 1),
                 ),
@@ -70,7 +74,7 @@ class SelectReminder extends GetView<ReminderController> {
                         fontWeight: FontWeight.w600,
                         color: controller.hasReminder.value
                             ? ThemeColors.getPrimaryColor(context)
-                            : Colors.grey[800],
+                            : ThemeColors.getTextPrimaryColor(context),
                       ),
                     ),
                   ),
@@ -92,100 +96,6 @@ class SelectReminder extends GetView<ReminderController> {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-
-        // زر اختبار التنبيهات
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () async {
-                try {
-                  await controller.showTestNotification();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Test notification sent!'.tr),
-                      backgroundColor: Colors.green,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Failed to send test notification'.tr),
-                      backgroundColor: Colors.red,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue[100],
-                foregroundColor: Colors.blue[800],
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              icon: const Icon(Icons.notifications_active, size: 16),
-              label: Text(
-                'Test Notifications'.tr,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-        ),
-
-        // زر اختبار التنبيهات
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () async {
-                try {
-                  await controller.showTestNotification();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Test notification sent!'.tr),
-                      backgroundColor: Colors.green,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Failed to send test notification'.tr),
-                      backgroundColor: Colors.red,
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue[100],
-                foregroundColor: Colors.blue[800],
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              icon: const Icon(Icons.notifications_active, size: 16),
-              label: Text(
-                'Test Notifications'.tr,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
             ),
           ),
         ),
@@ -215,23 +125,29 @@ class SelectReminder extends GetView<ReminderController> {
                     ),
                   ),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(
                         _getReminderIcon(controller.selectedReminderType.value),
                         color: _getReminderColor(
                           controller.selectedReminderType.value,
                         ),
-                        size: 16,
+                        size: 18,
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "${"Selected Reminder".tr}: ${controller.selectedReminderType.value.getLocalizedName(isArabic)}",
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: _getReminderColor(
-                            controller.selectedReminderType.value,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          "${"Selected Reminder".tr}: ${controller.selectedReminderType.value.getLocalizedName(isArabic)}",
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                            color: _getReminderColor(
+                              controller.selectedReminderType.value,
+                            ),
                           ),
+                          maxLines: 4,
+                          softWrap: true,
                         ),
                       ),
                     ],
@@ -239,132 +155,221 @@ class SelectReminder extends GetView<ReminderController> {
                 ),
               ),
 
-              // شبكة أنواع التذكيرات
+              // شبكة التذكيرات: دائماً 3 أعمدة، أحجام تتفاعل مع عرض الشاشة
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: MediaQuery.of(context).size.width > 600
-                        ? 6
-                        : 4,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
-                    childAspectRatio: 1.3,
-                  ),
-                  itemCount: controller.availableReminderTypes.length,
-                  itemBuilder: (context, index) {
-                    final reminderType =
-                        controller.availableReminderTypes[index];
-                    final isSelected =
-                        controller.selectedReminderType.value == reminderType;
-                    final reminderColor = _getReminderColor(reminderType);
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    const int columns = 3;
 
-                    return Obx(() {
-                      final currentIsSelected =
-                          controller.selectedReminderType.value == reminderType;
+                    final maxW = constraints.maxWidth;
+                    if (maxW < 8) return const SizedBox.shrink();
 
-                      return Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () {
-                            controller.updateReminderType(reminderType);
-                            HapticFeedback.lightImpact();
-                          },
-                          borderRadius: BorderRadius.circular(12),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            decoration: BoxDecoration(
-                              gradient: currentIsSelected
-                                  ? LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        reminderColor.withOpacity(0.2),
-                                        reminderColor.withOpacity(0.1),
-                                      ],
-                                    )
-                                  : null,
-                              color: currentIsSelected ? null : Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: currentIsSelected
-                                    ? reminderColor
-                                    : Colors.grey[300]!,
-                                width: currentIsSelected ? 2 : 1,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
+                    final spacing = (maxW * 0.011).clamp(2.0, 7.0);
+                    final cellApprox =
+                        (maxW - spacing * (columns - 1)) / columns;
+                    final scale = (cellApprox / 168).clamp(0.4, 0.68);
+                    // أزرار أصغر بكثير — خلية عريضة ومنخفضة
+                    final aspectRatio = (2.05 + cellApprox * 0.00145).clamp(
+                      1.95,
+                      3.05,
+                    );
+
+                    final radius = (4 * scale).clamp(3.5, 6.5);
+                    final iconBoxRadius = (3 * scale).clamp(2.5, 5.0);
+                    final iconSize = (7.5 * scale).clamp(7.0, 10.5);
+                    final fontSize = (5.85 * scale).clamp(6.0, 8.2);
+                    final lineHeight =
+                        (1.02 + 0.02 * (scale - 1).clamp(-0.35, 0.22));
+                    final padH = (0.65 * scale).clamp(0.5, 1.8);
+                    final padTop = (1.1 * scale).clamp(1.0, 3.0);
+                    final padBottom = (0.65 * scale).clamp(0.5, 2.2);
+                    final gapIconText = (0.25 * scale).clamp(0.0, 1.2);
+                    final badge = (7.5 * scale).clamp(7.0, 11.5);
+                    final badgeIcon = (4.8 * scale).clamp(4.5, 7.5);
+                    final insetIconBox = (1.0 * scale).clamp(0.75, 2.5);
+                    final ts = MediaQuery.textScalerOf(context);
+
+                    return GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: columns,
+                        crossAxisSpacing: spacing,
+                        mainAxisSpacing: spacing,
+                        childAspectRatio: aspectRatio,
+                      ),
+                      itemCount: controller.availableReminderTypes.length,
+                      itemBuilder: (context, index) {
+                        final reminderType =
+                            controller.availableReminderTypes[index];
+                        final reminderColor = _getReminderColor(reminderType);
+
+                        return Obx(() {
+                          final currentIsSelected =
+                              controller.selectedReminderType.value ==
+                              reminderType;
+
+                          return Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () {
+                                controller.updateReminderType(reminderType);
+                                HapticFeedback.lightImpact();
+                              },
+                              borderRadius: BorderRadius.circular(radius),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                decoration: BoxDecoration(
+                                  gradient: currentIsSelected
+                                      ? LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            reminderColor.withOpacity(0.2),
+                                            reminderColor.withOpacity(0.1),
+                                          ],
+                                        )
+                                      : null,
                                   color: currentIsSelected
-                                      ? reminderColor.withOpacity(0.3)
-                                      : Colors.grey.withOpacity(0.1),
-                                  blurRadius: currentIsSelected ? 8 : 4,
-                                  offset: Offset(0, currentIsSelected ? 4 : 2),
-                                ),
-                              ],
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(4),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: BoxDecoration(
-                                      color: currentIsSelected
-                                          ? reminderColor.withOpacity(0.15)
-                                          : reminderColor.withOpacity(0.1),
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                    child: Icon(
-                                      _getReminderIcon(reminderType),
-                                      color: currentIsSelected
-                                          ? reminderColor
-                                          : reminderColor,
-                                      size: 16,
-                                    ),
+                                      ? null
+                                      : ThemeColors.getCardBackgroundColor(
+                                          context,
+                                        ),
+                                  borderRadius: BorderRadius.circular(radius),
+                                  border: Border.all(
+                                    color: currentIsSelected
+                                        ? reminderColor
+                                        : ThemeColors.getDividerColor(context),
+                                    width: currentIsSelected
+                                        ? (0.95 * scale).clamp(0.75, 1.35)
+                                        : (0.48 * scale).clamp(0.4, 0.85),
                                   ),
-                                  const SizedBox(height: 3),
-                                  Expanded(
-                                    child: Text(
-                                      reminderType.getLocalizedName(isArabic),
-                                      style: TextStyle(
-                                        fontSize: 7,
-                                        fontWeight: currentIsSelected
-                                            ? FontWeight.w700
-                                            : FontWeight.w600,
-                                        color: currentIsSelected
-                                            ? reminderColor
-                                            : Colors.grey[800],
-                                      ),
-                                      textAlign: TextAlign.center,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  if (currentIsSelected) ...[
-                                    const SizedBox(height: 1),
-                                    Container(
-                                      padding: const EdgeInsets.all(1),
-                                      decoration: BoxDecoration(
-                                        color: reminderColor,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: const Icon(
-                                        Icons.check,
-                                        color: Colors.white,
-                                        size: 6,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: currentIsSelected
+                                          ? reminderColor.withOpacity(0.22)
+                                          : ThemeColors.getShadowColor(
+                                              context,
+                                            ).withOpacity(isDark ? 0.5 : 1),
+                                      blurRadius: currentIsSelected
+                                          ? 2.5 * scale
+                                          : 1.2 * scale,
+                                      offset: Offset(
+                                        0,
+                                        currentIsSelected
+                                            ? 1.1 * scale
+                                            : 0.6 * scale,
                                       ),
                                     ),
                                   ],
-                                ],
+                                ),
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Positioned.fill(
+                                      child: Padding(
+                                        padding: EdgeInsets.fromLTRB(
+                                          padH,
+                                          padTop,
+                                          padH,
+                                          padBottom,
+                                        ),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              padding: EdgeInsets.all(
+                                                insetIconBox,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: currentIsSelected
+                                                    ? reminderColor.withOpacity(
+                                                        0.15,
+                                                      )
+                                                    : reminderColor.withOpacity(
+                                                        0.1,
+                                                      ),
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      iconBoxRadius,
+                                                    ),
+                                              ),
+                                              child: Icon(
+                                                _getReminderIcon(reminderType),
+                                                color: reminderColor,
+                                                size: iconSize,
+                                              ),
+                                            ),
+                                            SizedBox(height: gapIconText),
+                                            Expanded(
+                                              child: Center(
+                                                child: Text(
+                                                  reminderType.getLocalizedName(
+                                                    isArabic,
+                                                  ),
+                                                  style: TextStyle(
+                                                    fontSize: ts.scale(
+                                                      fontSize,
+                                                    ),
+                                                    height: lineHeight,
+                                                    fontWeight:
+                                                        currentIsSelected
+                                                        ? FontWeight.w700
+                                                        : FontWeight.w600,
+                                                    color: currentIsSelected
+                                                        ? reminderColor
+                                                        : ThemeColors.getTextPrimaryColor(
+                                                            context,
+                                                          ),
+                                                  ),
+                                                  textAlign: TextAlign.center,
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  softWrap: true,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    if (currentIsSelected)
+                                      PositionedDirectional(
+                                        top: 1 * scale,
+                                        end: 1 * scale,
+                                        child: Container(
+                                          width: badge,
+                                          height: badge,
+                                          decoration: BoxDecoration(
+                                            color: reminderColor,
+                                            shape: BoxShape.circle,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: reminderColor
+                                                    .withOpacity(0.28),
+                                                blurRadius: 2 * scale,
+                                                offset: Offset(0, 0.5 * scale),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Icon(
+                                            Icons.check_rounded,
+                                            color: Colors.white,
+                                            size: badgeIcon,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                      );
-                    });
+                          );
+                        });
+                      },
+                    );
                   },
                 ),
               ),

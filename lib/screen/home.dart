@@ -108,7 +108,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                 height: MediaQuery.sizeOf(context).height * 0.25,
                 width: MediaQuery.sizeOf(context).width,
                 decoration: BoxDecoration(
-                  gradient: ThemeColors.getHeaderGradientVariant2(context),
+                  gradient: ThemeColors.getHeaderGradient(context),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -251,261 +251,219 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     );
   }
 
-  // Extracted drawer widget to reduce rebuild complexity
-  Widget _buildDrawer(BuildContext context, MyLangController myLangController) {
-    return Drawer(
-      width: 250,
-      backgroundColor: ThemeColors.getCardBackgroundColor(context),
-      child: ListView(
-        children: [
-          Container(
-            width: 100,
-            height: 200,
+  Widget _drawerTile(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Color? iconColor,
+  }) {
+    final primary = iconColor ?? ThemeColors.getPrimaryColor(context);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             decoration: BoxDecoration(
-              gradient: ThemeColors.getHeaderGradient(context),
-              boxShadow: [
-                BoxShadow(
-                  color: ThemeColors.getPrimaryColor(context).withOpacity(0.3),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              borderRadius: BorderRadius.circular(10),
+              color: ThemeColors.getBackgroundColor(context),
+              border: Border.all(color: ThemeColors.getDividerColor(context)),
             ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.check_circle_outline,
-                      color: Colors.white,
-                      size: 40,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    "List ToDo".tr,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          ListTile(
-            title: Container(
-              decoration: BoxDecoration(
-                color: ThemeColors.getCardBackgroundColor(context),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: ThemeColors.getPrimaryColor(context).withOpacity(0.2),
-                  width: 1,
-                ),
-              ),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  foregroundColor: ThemeColors.getTextPrimaryColor(context),
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                ),
-                onPressed: () => _showLanguageDialog(context, myLangController),
-                icon: Icon(
-                  Icons.language,
-                  size: 30,
-                  color: ThemeColors.getPrimaryColor(context),
-                ),
-                label: Text(
-                  "Language".tr,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.getTextPrimaryColor(context),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          ListTile(
-            title: Obx(() {
-              final themeController = Get.find<ThemeController>();
-              return Container(
-                decoration: BoxDecoration(
-                  color: ThemeColors.getCardBackgroundColor(context),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: ThemeColors.getPrimaryColor(
-                      context,
-                    ).withOpacity(0.2),
-                    width: 1,
-                  ),
-                ),
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    foregroundColor: ThemeColors.getTextPrimaryColor(context),
-                    elevation: 0,
-                    shadowColor: Colors.transparent,
-                  ),
-                  onPressed: () => themeController.toggleTheme(),
-                  icon: Icon(
-                    themeController.isDarkMode
-                        ? Icons.light_mode
-                        : Icons.dark_mode,
-                    size: 30,
-                    color: ThemeColors.getPrimaryColor(context),
-                  ),
-                  label: Text(
-                    themeController.isDarkMode
-                        ? "الوضع الفاتح".tr
-                        : "الوضع المظلم".tr,
+            child: Row(
+              children: [
+                Icon(icon, size: 20, color: primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
                     style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                       color: ThemeColors.getTextPrimaryColor(context),
                     ),
                   ),
                 ),
-              );
-            }),
-          ),
-          ListTile(
-            title: Container(
-              decoration: BoxDecoration(
-                color: ThemeColors.getCardBackgroundColor(context),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: ThemeColors.getPrimaryColor(context).withOpacity(0.2),
-                  width: 1,
+                Icon(
+                  Icons.chevron_right,
+                  size: 18,
+                  color: ThemeColors.getTextTertiaryColor(context),
                 ),
-              ),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  foregroundColor: ThemeColors.getTextPrimaryColor(context),
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                ),
-                onPressed: () {
-                  Get.toNamed("/about");
-                },
-                icon: Icon(
-                  Icons.help_outline,
-                  size: 30,
-                  color: ThemeColors.getPrimaryColor(context),
-                ),
-                label: Text(
-                  "about".tr,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.getTextPrimaryColor(context),
-                  ),
-                ),
-              ),
+              ],
             ),
           ),
-          ListTile(
-            title: Container(
-              decoration: BoxDecoration(
-                color: ThemeColors.getCardBackgroundColor(context),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: ThemeColors.getPrimaryColor(context).withOpacity(0.2),
-                  width: 1,
+        ),
+      ),
+    );
+  }
+
+  void _openTrash(BuildContext context) {
+    try {
+      Get.to(() => const TrashScreen());
+    } catch (e) {
+      debugPrint('Error navigating to trash with Get.to: $e');
+      try {
+        Get.toNamed("/trash");
+      } catch (e2) {
+        debugPrint('Error navigating to trash with Get.toNamed: $e2');
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (context) => const TrashScreen()));
+      }
+    }
+  }
+
+  // Drawer — عرض أصغر وقائمة مرتبة
+  Widget _buildDrawer(BuildContext context, MyLangController myLangController) {
+    final w = MediaQuery.sizeOf(context).width;
+    final drawerWidth = (w * 0.68).clamp(196.0, 228.0);
+
+    return Drawer(
+      width: drawerWidth,
+      backgroundColor: ThemeColors.getCardBackgroundColor(context),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.horizontal(right: Radius.circular(14)),
+      ),
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: ThemeColors.getHeaderGradient(context),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: ThemeColors.getPrimaryColor(
+                        context,
+                      ).withOpacity(0.2),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
-              ),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  foregroundColor: ThemeColors.getTextPrimaryColor(context),
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                ),
-                onPressed: () {
-                  Get.toNamed("/privacy");
-                },
-                icon: Icon(
-                  Icons.privacy_tip,
-                  size: 30,
-                  color: ThemeColors.getPrimaryColor(context),
-                ),
-                label: Text(
-                  "Privacy Policy".tr,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.getTextPrimaryColor(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
                   ),
-                ),
-              ),
-            ),
-          ),
-          ListTile(
-            title: Container(
-              decoration: BoxDecoration(
-                color: ThemeColors.getCardBackgroundColor(context),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: ThemeColors.getErrorColor(context).withOpacity(0.2),
-                  width: 1,
-                ),
-              ),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.transparent,
-                  foregroundColor: ThemeColors.getTextPrimaryColor(context),
-                  elevation: 0,
-                  shadowColor: Colors.transparent,
-                ),
-                onPressed: () {
-                  try {
-                    // Try Get.to first (more reliable)
-                    Get.to(() => const TrashScreen());
-                  } catch (e) {
-                    debugPrint('Error navigating to trash with Get.to: $e');
-                    try {
-                      // Fallback to Get.toNamed
-                      Get.toNamed("/trash");
-                    } catch (e2) {
-                      debugPrint(
-                        'Error navigating to trash with Get.toNamed: $e2',
-                      );
-                      // Final fallback to Navigator
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => const TrashScreen(),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.22),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                      );
-                    }
-                  }
-                },
-                icon: Icon(
-                  Icons.delete_outline,
-                  size: 30,
-                  color: ThemeColors.getErrorColor(context),
-                ),
-                label: Text(
-                  "سلة المحذوفات".tr,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: ThemeColors.getTextPrimaryColor(context),
+                        child: const Icon(
+                          Icons.check_circle_outline_rounded,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          "List ToDo".tr,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            height: 1.2,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Divider(
+                height: 1,
+                color: ThemeColors.getDividerColor(context),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(10, 6, 10, 12),
+                children: [
+                  _drawerTile(
+                    context,
+                    icon: Icons.language_rounded,
+                    title: "Choose Language".tr,
+                    onTap: () {
+                      Navigator.pop(context);
+                      _showLanguageDialog(context, myLangController);
+                    },
+                  ),
+                  const SizedBox(height: 6),
+                  Obx(() {
+                    final themeController = Get.find<ThemeController>();
+                    return _drawerTile(
+                      context,
+                      icon: themeController.isDarkMode
+                          ? Icons.light_mode_rounded
+                          : Icons.dark_mode_rounded,
+                      title: themeController.isDarkMode
+                          ? "theme_light_mode".tr
+                          : "theme_dark_mode".tr,
+                      onTap: () {
+                        themeController.toggleTheme();
+                      },
+                    );
+                  }),
+                  const SizedBox(height: 10),
+                  _drawerTile(
+                    context,
+                    icon: Icons.info_outline_rounded,
+                    title: "About App".tr,
+                    onTap: () {
+                      Navigator.pop(context);
+                      Get.toNamed("/about");
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  _drawerTile(
+                    context,
+                    icon: Icons.policy_outlined,
+                    title: "Privacy Policy".tr,
+                    onTap: () {
+                      Navigator.pop(context);
+                      Get.toNamed("/privacy");
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Divider(
+                      height: 1,
+                      indent: 6,
+                      endIndent: 6,
+                      color: ThemeColors.getDividerColor(context),
+                    ),
+                  ),
+                  _drawerTile(
+                    context,
+                    icon: Icons.delete_outline_rounded,
+                    title: "trash_bin_title".tr,
+                    iconColor: ThemeColors.getErrorColor(context),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _openTrash(context);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -571,7 +529,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
                     child: Text(
-                      "العربية".tr,
+                      "language_option_arabic".tr,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -614,7 +572,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
                     child: Text(
-                      "English".tr,
+                      "language_option_english".tr,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,

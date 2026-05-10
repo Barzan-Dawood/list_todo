@@ -22,12 +22,12 @@ class CategoryCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
-          width: 70, // تصغير العرض أكثر
-          height: 55, // تصغير الارتفاع أكثر
-          margin: const EdgeInsets.only(right: 12),
+          width: 58,
+          height: 50,
+          margin: const EdgeInsets.only(right: 8),
           decoration: BoxDecoration(
             gradient: isSelected
                 ? LinearGradient(
@@ -42,20 +42,20 @@ class CategoryCard extends StatelessWidget {
             color: isSelected
                 ? null
                 : ThemeColors.getCardBackgroundColor(context),
-            borderRadius: BorderRadius.circular(15), // تصغير border radius
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isSelected
                   ? category.color
                   : ThemeColors.getDividerColor(context),
-              width: isSelected ? 2.5 : 1.5,
+              width: isSelected ? 2 : 1.1,
             ),
             boxShadow: [
               BoxShadow(
                 color: isSelected
-                    ? category.color.withOpacity(0.3)
-                    : Colors.grey.withOpacity(0.1),
-                blurRadius: isSelected ? 12 : 6,
-                offset: Offset(0, isSelected ? 6 : 3),
+                    ? category.color.withOpacity(0.22)
+                    : Colors.grey.withOpacity(0.08),
+                blurRadius: isSelected ? 7 : 4,
+                offset: Offset(0, isSelected ? 3 : 2),
               ),
             ],
           ),
@@ -63,29 +63,27 @@ class CategoryCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.all(6), // تصغير padding أكثر
+                padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? category.color.withOpacity(0.15)
                       : category.lightColor,
-                  borderRadius: BorderRadius.circular(
-                    12,
-                  ), // تصغير border radius
+                  borderRadius: BorderRadius.circular(9),
                 ),
                 child: Icon(
                   category.icon,
                   color: isSelected ? category.color : category.darkColor,
-                  size: 16, // تصغير حجم الأيقونة أكثر
+                  size: 14,
                 ),
               ),
-              const SizedBox(height: 4), // تصغير المسافة أكثر
+              const SizedBox(height: 3),
               Text(
                 category.getDisplayName(isArabic),
                 style: TextStyle(
-                  fontSize: 10, // تصغير حجم الخط أكثر
+                  fontSize: 9,
                   fontWeight: isSelected
                       ? FontWeight.w600
-                      : FontWeight.w500, // تقليل وزن الخط
+                      : FontWeight.w500,
                   color: isSelected
                       ? category.color
                       : ThemeColors.getTextPrimaryColor(context),
@@ -95,23 +93,21 @@ class CategoryCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               if (isSelected) ...[
-                const SizedBox(height: 2), // تصغير المسافة
+                const SizedBox(height: 1),
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 6, // تصغير padding
-                    vertical: 1, // تصغير padding
+                    horizontal: 4,
+                    vertical: 0,
                   ),
                   decoration: BoxDecoration(
                     color: category.color,
-                    borderRadius: BorderRadius.circular(
-                      8,
-                    ), // تصغير border radius
+                    borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.check,
                     color: Colors.white,
-                    size: 10,
-                  ), // تصغير حجم الأيقونة
+                    size: 8,
+                  ),
                 ),
               ],
             ],

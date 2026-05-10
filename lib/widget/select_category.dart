@@ -20,22 +20,22 @@ class SelectCategory extends GetView<CategoryController> {
         // عنوان القسم
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ), // تصغير padding
+            horizontal: 12,
+            vertical: 2,
+          ),
           child: Row(
             children: [
               Icon(
                 Icons.category,
                 color: ThemeColors.getTextSecondaryColor(context),
-                size: 16,
-              ), // تصغير حجم الأيقونة
-              const SizedBox(width: 6), // تصغير المسافة
+                size: 14,
+              ),
+              const SizedBox(width: 5),
               Text(
                 "Category".tr,
                 style: TextStyle(
-                  fontWeight: FontWeight.w500, // تقليل وزن الخط
-                  fontSize: 14, // تصغير حجم الخط
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
                   color: ThemeColors.getTextPrimaryColor(context),
                 ),
               ),
@@ -48,20 +48,20 @@ class SelectCategory extends GetView<CategoryController> {
           final selectedCategory = controller.selectedCategory;
           return Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 4,
-            ), // تصغير padding
+              horizontal: 12,
+              vertical: 3,
+            ),
             child: Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 6,
-              ), // تصغير padding
+                horizontal: 6,
+                vertical: 4,
+              ),
               decoration: BoxDecoration(
                 color: selectedCategory.color.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8), // تصغير border radius
+                borderRadius: BorderRadius.circular(7),
                 border: Border.all(
                   color: selectedCategory.color.withOpacity(0.3),
-                  width: 0.8, // تصغير عرض الحدود
+                  width: 0.65,
                 ),
               ),
               child: Row(
@@ -69,15 +69,19 @@ class SelectCategory extends GetView<CategoryController> {
                   Icon(
                     selectedCategory.icon,
                     color: selectedCategory.color,
-                    size: 16, // تصغير حجم الأيقونة
+                    size: 14,
                   ),
-                  const SizedBox(width: 6), // تصغير المسافة
-                  Text(
-                    "${isArabic ? 'الفئة المختارة' : 'Selected Category'}: ${selectedCategory.getDisplayName(isArabic)}",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w500, // تقليل وزن الخط
-                      fontSize: 12, // تصغير حجم الخط
-                      color: selectedCategory.color,
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      "${"selected_category_label".tr}: ${selectedCategory.getDisplayName(isArabic)}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 10.5,
+                        color: selectedCategory.color,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -88,9 +92,9 @@ class SelectCategory extends GetView<CategoryController> {
 
         // قائمة الفئات
         SizedBox(
-          height: 65, // تصغير ارتفاع القائمة أكثر
+          height: 54,
           child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             physics: const BouncingScrollPhysics(),
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,

@@ -99,7 +99,7 @@ class _TrashScreenState extends State<TrashScreen>
       backgroundColor: ThemeColors.getBackgroundColor(context),
       appBar: AppBar(
         backgroundColor: ThemeColors.getPrimaryColor(context),
-        title: Text("سلة المحذوفات".tr),
+        title: Text("trash_bin_title".tr),
         centerTitle: true,
         actions: [
           IconButton(
@@ -122,14 +122,12 @@ class _TrashScreenState extends State<TrashScreen>
                 _taskController = controller;
 
                 if (controller.isLoading) {
-                  return const SliverToBoxAdapter(
+                  return SliverToBoxAdapter(
                     child: Center(
                       child: Padding(
-                        padding: EdgeInsets.all(32.0),
+                        padding: const EdgeInsets.all(32.0),
                         child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0xFF6B46C1),
-                          ),
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
@@ -183,7 +181,7 @@ class _TrashScreenState extends State<TrashScreen>
               ),
               const SizedBox(height: 32),
               Text(
-                "السلة فارغة".tr,
+                "trash_empty_title".tr,
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -192,7 +190,7 @@ class _TrashScreenState extends State<TrashScreen>
               ),
               const SizedBox(height: 12),
               Text(
-                "لا توجد مهام محذوفة حالياً".tr,
+                "trash_empty_subtitle".tr,
                 style: TextStyle(
                   fontSize: 16,
                   color: ThemeColors.getTextSecondaryColor(context),
@@ -215,7 +213,7 @@ class _TrashScreenState extends State<TrashScreen>
                   ),
                 ),
                 child: Text(
-                  "المهام المحذوفة ستظهر هنا".tr,
+                  "trash_empty_hint".tr,
                   style: TextStyle(
                     fontSize: 14,
                     color: ThemeColors.getPrimaryColor(context),
@@ -248,7 +246,7 @@ class _TrashScreenState extends State<TrashScreen>
           ),
           const SizedBox(height: 24),
           Text(
-            'خطأ في تحميل الصفحة'.tr,
+            "trash_load_error_title".tr,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -257,7 +255,7 @@ class _TrashScreenState extends State<TrashScreen>
           ),
           const SizedBox(height: 12),
           Text(
-            'يرجى المحاولة مرة أخرى'.tr,
+            "trash_load_error_subtitle".tr,
             style: TextStyle(
               fontSize: 16,
               color: ThemeColors.getTextSecondaryColor(context),
@@ -279,7 +277,7 @@ class _TrashScreenState extends State<TrashScreen>
               ),
             ),
             icon: const Icon(Icons.refresh, size: 20),
-            label: Text('إعادة المحاولة'.tr),
+            label: Text("trash_retry_button".tr),
           ),
         ],
       ),
@@ -423,7 +421,7 @@ class _TrashScreenState extends State<TrashScreen>
                         color: Colors.green,
                         size: 16,
                       ),
-                      tooltip: "استعادة".tr,
+                      tooltip: "trash_tooltip_restore".tr,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(
                         minWidth: 32,
@@ -447,7 +445,7 @@ class _TrashScreenState extends State<TrashScreen>
                         color: Colors.red,
                         size: 16,
                       ),
-                      tooltip: "حذف نهائي".tr,
+                      tooltip: "trash_tooltip_delete_forever".tr,
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(
                         minWidth: 32,
@@ -474,14 +472,14 @@ class _TrashScreenState extends State<TrashScreen>
         await _taskController!.restoreFromTrash(task);
         AppAlerts.displaySnackbar(
           context,
-          "تم استعادة المهمة بنجاح".tr,
+          "trash_restored_success".tr,
           isSuccess: true,
         );
       }
     } catch (e) {
       AppAlerts.displaySnackbar(
         context,
-        "خطأ في استعادة المهمة".tr,
+        "trash_restore_error".tr,
         isError: true,
       );
     }
@@ -509,7 +507,7 @@ class _TrashScreenState extends State<TrashScreen>
             const SizedBox(width: 16),
             Expanded(
               child: Text(
-                "تأكيد الحذف".tr,
+                "trash_delete_dialog_title".tr,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -520,8 +518,7 @@ class _TrashScreenState extends State<TrashScreen>
           ],
         ),
         content: Text(
-          "هل أنت متأكد من حذف هذه المهمة نهائياً؟ لا يمكن التراجع عن هذا الإجراء."
-              .tr,
+          "trash_delete_dialog_body".tr,
           style: TextStyle(
             fontSize: 16,
             color: ThemeColors.getTextSecondaryColor(context),
@@ -536,7 +533,7 @@ class _TrashScreenState extends State<TrashScreen>
               ),
             ),
             child: Text(
-              "إلغاء".tr,
+              "Cancel".tr,
               style: TextStyle(
                 fontSize: 16,
                 color: ThemeColors.getTextTertiaryColor(context),
@@ -557,7 +554,7 @@ class _TrashScreenState extends State<TrashScreen>
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
             child: Text(
-              "حذف نهائي".tr,
+              "trash_tooltip_delete_forever".tr,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
@@ -572,12 +569,16 @@ class _TrashScreenState extends State<TrashScreen>
         await _taskController!.permanentlyDeleteTask(task);
         AppAlerts.displaySnackbar(
           context,
-          "تم حذف المهمة نهائياً".tr,
+          "trash_deleted_success".tr,
           isSuccess: true,
         );
       }
     } catch (e) {
-      AppAlerts.displaySnackbar(context, "خطأ في حذف المهمة".tr, isError: true);
+      AppAlerts.displaySnackbar(
+        context,
+        "trash_delete_error".tr,
+        isError: true,
+      );
     }
   }
 
@@ -603,7 +604,7 @@ class _TrashScreenState extends State<TrashScreen>
             const SizedBox(width: 16),
             Expanded(
               child: Text(
-                "إفراغ السلة".tr,
+                "trash_empty_all_title".tr,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -614,8 +615,7 @@ class _TrashScreenState extends State<TrashScreen>
           ],
         ),
         content: Text(
-          "هل أنت متأكد من إفراغ السلة؟ سيتم حذف جميع المهام المحذوفة نهائياً."
-              .tr,
+          "trash_empty_all_body".tr,
           style: TextStyle(
             fontSize: 16,
             color: ThemeColors.getTextSecondaryColor(context),
@@ -630,7 +630,7 @@ class _TrashScreenState extends State<TrashScreen>
               ),
             ),
             child: Text(
-              "إلغاء".tr,
+              "Cancel".tr,
               style: TextStyle(
                 fontSize: 16,
                 color: ThemeColors.getTextTertiaryColor(context),
@@ -651,7 +651,7 @@ class _TrashScreenState extends State<TrashScreen>
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
             child: Text(
-              "إفراغ السلة".tr,
+              "trash_empty_all_title".tr,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
           ),
@@ -666,14 +666,14 @@ class _TrashScreenState extends State<TrashScreen>
         await _taskController!.emptyTrash();
         AppAlerts.displaySnackbar(
           context,
-          "تم إفراغ السلة بنجاح".tr,
+          "trash_emptied_success".tr,
           isSuccess: true,
         );
       }
     } catch (e) {
       AppAlerts.displaySnackbar(
         context,
-        "خطأ في إفراغ السلة".tr,
+        "trash_empty_error".tr,
         isError: true,
       );
     }

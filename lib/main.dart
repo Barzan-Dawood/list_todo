@@ -88,6 +88,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       locale: Get.find<MyLangController>().intialLang,
+      fallbackLocale: const Locale('en'),
       translations: MyLang(),
       theme: Get.find<ThemeController>().currentTheme,
       home: const Home(),

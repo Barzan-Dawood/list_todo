@@ -26,6 +26,7 @@ class SelectDateTime extends StatelessWidget {
               title: 'Date'.tr,
               hintText: Helpers.formatDate(date),
               readOnly: true,
+              compact: true,
               suffixIcon: IconButton(
                 onPressed: () {
                   Helpers.selectDate(context, dateController);
@@ -33,26 +34,24 @@ class SelectDateTime extends StatelessWidget {
                 icon: FaIcon(
                   FontAwesomeIcons.calendar,
                   color: ThemeColors.getPrimaryColor(context),
-                  size: 16,
-                ), // تصغير حجم الأيقونة
-                padding: const EdgeInsets.all(8), // تصغير padding
-                constraints: const BoxConstraints(
-                  minWidth: 32,
-                  minHeight: 32,
-                ), // تصغير حجم الزر
+                  size: 13,
+                ),
+                padding: const EdgeInsets.all(4),
+                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
               ),
               controller: null,
               maxlines: null,
             ),
           ),
         ),
-        const SizedBox(width: 12), // تصغير المسافة بين الحقول
+        const SizedBox(width: 8),
         Expanded(
           child: GetBuilder<MyLangController>(
             builder: (langController) => MyTextFiled(
               title: 'Time'.tr,
               hintText: Helpers.timeToString(time),
               readOnly: true,
+              compact: true,
               suffixIcon: IconButton(
                 onPressed: () {
                   _selectTime(context, timeController);
@@ -60,13 +59,10 @@ class SelectDateTime extends StatelessWidget {
                 icon: FaIcon(
                   FontAwesomeIcons.clock,
                   color: ThemeColors.getPrimaryColor(context),
-                  size: 16,
-                ), // تصغير حجم الأيقونة
-                padding: const EdgeInsets.all(8), // تصغير padding
-                constraints: const BoxConstraints(
-                  minWidth: 32,
-                  minHeight: 32,
-                ), // تصغير حجم الزر
+                  size: 13,
+                ),
+                padding: const EdgeInsets.all(4),
+                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
               ),
               controller: null,
               maxlines: null,

@@ -29,7 +29,7 @@ class SimpleDeleteDialog extends StatelessWidget {
         ],
       ),
       content: Text(
-        '${"Are you sure you want to delete".tr} "${task.title}"؟',
+        'delete_task_confirm_named'.trParams({'title': task.title}),
         style: const TextStyle(fontSize: 16),
       ),
       actions: [

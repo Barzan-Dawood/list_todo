@@ -248,8 +248,7 @@ class _DeleteTaskDialogState extends State<DeleteTaskDialog>
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              "This action cannot be undone. The task will be permanently deleted."
-                                  .tr,
+                              "delete_task_permanent_warning".tr,
                               style: TextStyle(
                                 fontSize: 15,
                                 color: Colors.orange[700],
@@ -389,14 +388,14 @@ class _DeleteTaskDialogState extends State<DeleteTaskDialog>
       if (mounted) {
         AppAlerts.displaySnackbar(
           context,
-          "Task deleted successfully!".tr,
+          "Task deleted successfully".tr,
           isSuccess: true,
         );
       } else {
         // Use Get.snackbar directly if widget is unmounted
         Get.snackbar(
           '',
-          "Task deleted successfully!".tr,
+          "Task deleted successfully".tr,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.green[600],
           colorText: Colors.white,
@@ -467,7 +466,7 @@ class _DeleteTaskDialogState extends State<DeleteTaskDialog>
             ),
             const SizedBox(height: 20),
             Text(
-              "Deleting task...".tr,
+              "deleting_task_progress".tr,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -476,7 +475,7 @@ class _DeleteTaskDialogState extends State<DeleteTaskDialog>
             ),
             const SizedBox(height: 10),
             Text(
-              "Please wait".tr,
+              "please_wait".tr,
               style: TextStyle(fontSize: 14, color: Colors.grey[600]),
             ),
           ],

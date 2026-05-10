@@ -61,12 +61,11 @@ class _TaskDetilsState extends State<TaskDetils> {
               children: [
                 _buildHeroSection(),
                 const SizedBox(height: 30),
-                _buildDetailsSection(),
-                const SizedBox(height: 30),
                 if (_updatedTask.note.isNotEmpty) ...[
                   _buildNoteSection(),
                   const SizedBox(height: 30),
                 ],
+                _buildDetailsSection(),
               ],
             ),
           ),
@@ -107,12 +106,11 @@ class _TaskDetilsState extends State<TaskDetils> {
               children: [
                 _buildHeroSection(),
                 const SizedBox(height: 20),
-                _buildDetailsSection(),
-                const SizedBox(height: 20),
                 if (_updatedTask.note.isNotEmpty) ...[
                   _buildNoteSection(),
                   const SizedBox(height: 20),
                 ],
+                _buildDetailsSection(),
                 // مساحة إضافية في الأسفل لتجنب تداخل المحتوى مع الأزرار
                 const SizedBox(height: 20),
               ],
@@ -383,7 +381,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                       ),
                       SizedBox(width: isLargeScreen ? 10 : 6),
                       Text(
-                        "العنوان: ",
+                        "task_detail_title_prefix".tr,
                         style: TextStyle(
                           fontSize: labelFontSize,
                           fontWeight: FontWeight.w600,
@@ -442,7 +440,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                       ),
                       SizedBox(width: isLargeScreen ? 10 : 6),
                       Text(
-                        "الفئة: ",
+                        "task_detail_category_prefix".tr,
                         style: TextStyle(
                           fontSize: labelFontSize,
                           fontWeight: FontWeight.w600,
@@ -512,6 +510,7 @@ class _TaskDetilsState extends State<TaskDetils> {
     final detailFontSize = isLargeScreen ? 16.0 : (isTablet ? 15.0 : 14.0);
     final iconSize = isLargeScreen ? 16.0 : (isTablet ? 15.0 : 14.0);
     final smallIconSize = isLargeScreen ? 14.0 : (isTablet ? 13.0 : 12.0);
+    final dateAccent = ThemeColors.getPrimaryColor(context);
 
     return Container(
       padding: EdgeInsets.all(containerPadding),
@@ -580,7 +579,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                 ),
                 SizedBox(width: isLargeScreen ? 10 : 6),
                 Text(
-                  "معلومات المهمة: ",
+                  "task_detail_info_heading".tr,
                   style: TextStyle(
                     fontSize: titleFontSize,
                     fontWeight: FontWeight.w600,
@@ -616,7 +615,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "الوقت: ",
+                  "task_detail_time_prefix".tr,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -647,32 +646,29 @@ class _TaskDetilsState extends State<TaskDetils> {
                 context,
               ).withOpacity(0.8),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.purple.withOpacity(0.15),
-                width: 1,
-              ),
+              border: Border.all(color: dateAccent.withOpacity(0.22), width: 1),
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: Colors.purple.withOpacity(0.08),
+                    color: dateAccent.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: Icon(
                     Icons.calendar_today,
                     size: 14,
-                    color: Colors.purple,
+                    color: dateAccent,
                   ),
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "التاريخ: ",
+                  "task_detail_date_prefix".tr,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Colors.purple,
+                    color: dateAccent,
                   ),
                 ),
                 Expanded(
@@ -681,7 +677,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Colors.purple,
+                      color: dateAccent,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -732,7 +728,7 @@ class _TaskDetilsState extends State<TaskDetils> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  "الحالة: ",
+                  "task_detail_status_prefix".tr,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -743,7 +739,9 @@ class _TaskDetilsState extends State<TaskDetils> {
                 ),
                 Expanded(
                   child: Text(
-                    _updatedTask.isComplete.value ? "مكتملة" : "قيد التنفيذ",
+                    _updatedTask.isComplete.value
+                        ? "Completed".tr
+                        : "In Progress".tr,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -920,15 +918,15 @@ class _TaskDetilsState extends State<TaskDetils> {
                 ? Icons.undo
                 : Icons.check_circle,
             title: _updatedTask.isComplete.value
-                ? "إلغاء الإكمال"
-                : "إكمال المهمة",
+                ? "task_detail_undo_complete".tr
+                : "Complete Task".tr,
             color: _updatedTask.isComplete.value ? Colors.orange : Colors.green,
             onPressed: _toggleTaskCompletion,
           ),
           const SizedBox(height: 20),
           _buildActionButton(
             icon: Icons.copy,
-            title: "نسخ المهمة",
+            title: "Copy Task".tr,
             color: Colors.blue,
             onPressed: _copyTask,
           ),
@@ -944,8 +942,8 @@ class _TaskDetilsState extends State<TaskDetils> {
                   ? Icons.undo
                   : Icons.check_circle,
               title: _updatedTask.isComplete.value
-                  ? "إلغاء الإكمال"
-                  : "إكمال المهمة",
+                  ? "task_detail_undo_complete".tr
+                  : "Complete Task".tr,
               color: _updatedTask.isComplete.value
                   ? Colors.orange
                   : Colors.green,
@@ -956,7 +954,7 @@ class _TaskDetilsState extends State<TaskDetils> {
           Expanded(
             child: _buildActionButton(
               icon: Icons.copy,
-              title: "نسخ المهمة",
+              title: "Copy Task".tr,
               color: Colors.blue,
               onPressed: _copyTask,
             ),
@@ -1224,41 +1222,13 @@ ${_updatedTask.note.isNotEmpty ? '${"Notes".tr}: ${_updatedTask.note}' : ''}
     }
   }
 
-  // تحليل النص إلى TimeOfDay
+  // تحليل النص إلى TimeOfDay (يدعم جملة AM/PM بلغات مختلفة والنص المخزَّن)
   TimeOfDay _parseTimeString(String timeString) {
-    try {
-      // محاولة تحليل الوقت باستخدام التنسيق الحالي
-      final time = Helpers.getTimeFormat().parse(timeString);
-      return TimeOfDay(hour: time.hour, minute: time.minute);
-    } catch (e) {
-      // إذا فشل، محاولة تحليل بتنسيق 24 ساعة
-      try {
-        final parts = timeString.split(':');
-        if (parts.length == 2) {
-          final hour = int.parse(parts[0]);
-          final minute = int.parse(parts[1]);
-          return TimeOfDay(hour: hour, minute: minute);
-        }
-      } catch (e2) {
-        // إذا فشل كل شيء، إرجاع الوقت الحالي
-      }
-      return TimeOfDay.now();
-    }
+    return Helpers.tryParseTaskTime(timeString) ?? TimeOfDay.now();
   }
 
   // تحليل النص إلى DateTime
   DateTime _parseDateString(String dateString) {
-    try {
-      // محاولة تحليل التاريخ باستخدام التنسيق الحالي
-      return Helpers.getDateFormat().parse(dateString);
-    } catch (e) {
-      // إذا فشل، محاولة تحليل بتنسيق ISO
-      try {
-        return DateTime.parse(dateString);
-      } catch (e2) {
-        // إذا فشل كل شيء، إرجاع التاريخ الحالي
-        return DateTime.now();
-      }
-    }
+    return Helpers.tryParseTaskDate(dateString) ?? DateTime.now();
   }
 }
